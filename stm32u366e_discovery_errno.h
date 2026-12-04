@@ -1,8 +1,8 @@
 /**
   ******************************************************************************
-  * @file    stm32u3xx_nucleo_errno.h
+  * @file    stm32u366e_discovery_errno.h
   * @author  MCD Application Team
-  * @brief   Error Code.
+  * @brief   BSP error codes for the STM32U366E-DK board.
   ******************************************************************************
   * @attention
   *
@@ -23,6 +23,18 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
+
+/** @addtogroup BSP
+  * @{
+  */
+
+/** @addtogroup STM32U366E_DK
+  * @{
+  */
+
+/** @defgroup STM32U366E_DK_Error_Codes Error Codes
+  * @{
+  */
 
 /* Common Error codes */
 #define BSP_ERROR_NONE                    0
@@ -55,6 +67,18 @@ extern "C" {
 #define BSP_ERROR_BUS_FRAME_ERROR            -105
 #define BSP_ERROR_BUS_CRC_ERROR              -106
 #define BSP_ERROR_BUS_DMA_FAILURE            -107
+
+/**
+  * @}
+  */
+
+/**
+  * @}
+  */
+
+/**
+  * @}
+  */
 
 #ifdef __cplusplus
 }

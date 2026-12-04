@@ -514,7 +514,7 @@ typedef enum
 /* code for 'n' character */
 #define C_NMAP                ((uint16_t) 0x2210)
 
-/* code for 'µ' character */
+/* code for the micro sign character */
 #define C_UMAP                ((uint16_t) 0x6084)
 
 /* constant code for '*' character */
@@ -529,7 +529,7 @@ typedef enum
 /* constant code for '/' */
 #define C_SLATCH              ((uint16_t) 0x00c0)
 
-/* constant code for '°' */
+/* constant code for the degree sign */
 #define C_DEGREE              ((uint16_t) 0xec00)
 
 /* constant code for small o */
@@ -545,7 +545,7 @@ typedef enum
 
 /* Exported functions --------------------------------------------------------*/
 
-/** @defgroup STM32U366E_DK_LCD_Exported_Functions Exported Functions
+/** @defgroup STM32U366E_DK_GLASS_LCD_Exported_Functions Exported Functions
   * @{
   */
 void BSP_LCD_GLASS_Init(void);

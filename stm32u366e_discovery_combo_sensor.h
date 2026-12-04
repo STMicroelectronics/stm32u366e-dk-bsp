@@ -18,8 +18,8 @@
   */
 
 /* Define to prevent recursive inclusion -------------------------------------*/
-#ifndef STM32U366E_DK_COMBO_SENSORS_H
-#define STM32U366E_DK_COMBO_SENSORS_H
+#ifndef STM32U366E_DK_COMBO_SENSOR_H
+#define STM32U366E_DK_COMBO_SENSOR_H
 
 #ifdef __cplusplus
 extern "C" {
@@ -46,11 +46,11 @@ extern "C" {
   * @{
   */
 
-/** @addtogroup STM32U366E_DK_COMBO_SENSORS
+/** @addtogroup STM32U366E_DK_COMBO_SENSOR
   * @{
   */
 
-/** @defgroup STM32U366E_DK_COMBO_SENSORS_Exported_Types STM32U366E-DK ENV SENSORS Exported Types
+/** @defgroup STM32U366E_DK_COMBO_SENSOR_Exported_Types STM32U366E-DK COMBO SENSOR Exported Types
   * @{
   */
 
@@ -72,7 +72,7 @@ typedef struct
   * @}
   */
 
-/** @defgroup STM32U366E_DK_COMBO_SENSORS_Exported_Constants STM32U366E-DK ENV SENSORS Exported Constants
+/** @defgroup STM32U366E_DK_COMBO_SENSOR_Exported_Constants STM32U366E-DK COMBO SENSOR Exported Constants
   * @{
   */
 
@@ -101,7 +101,7 @@ typedef struct
   * @}
   */
 
-/** @addtogroup STM32U366E_DK_COMBO_SENSORS_Exported_Functions
+/** @addtogroup STM32U366E_DK_COMBO_SENSOR_Exported_Functions
   * @{
   */
 
@@ -136,4 +136,4 @@ int32_t BSP_COMBO_SENSOR_HeaterHPM(uint32_t Instance, int32_t *Temperature, int3
 }
 #endif
 
-#endif /* STM32U366E_DK_COMBO_SENSORS_H */
+#endif /* STM32U366E_DK_COMBO_SENSOR_H */

@@ -232,7 +232,8 @@ int32_t BSP_I2C2_Init(void)
       if (ret == BSP_ERROR_NONE)
       {
 #endif /* (USE_HAL_I2C_REGISTER_CALLBACKS == 0) */
-      if (MX_I2C2_Init(&hbus_i2c2, I2C_GetTiming(HAL_RCC_GetPCLK1Freq(), BUS_I2C2_FREQUENCY)) != HAL_OK)
+      if (MX_I2C2_Init(&hbus_i2c2, I2C_GetTiming(HAL_RCCEx_GetPeriphCLKFreq(RCC_PERIPHCLK_I2C3), BUS_I2C2_FREQUENCY))
+          != HAL_OK)
       {
         ret = BSP_ERROR_BUS_FAILURE;
       }
@@ -715,6 +716,16 @@ static uint32_t I2C_Compute_SCLL_SCLH(uint32_t clock_src_freq, uint32_t I2C_spee
   uint32_t scll;
   uint32_t sclh;
   uint32_t tafdel_min;
+  uint32_t base_tscl_h;
+  uint32_t min_tscl_h;
+  uint32_t max_tscl_h;
+  uint32_t min_q;
+  uint32_t max_q;
+  uint32_t q_floor;
+  uint32_t q_ceil;
+  uint32_t q;
+  uint32_t fixed_tscl;
+  uint32_t target_delta;
 
   ti2cclk   = (SEC2NSEC + (clock_src_freq / 2U)) / clock_src_freq;
   ti2cspeed   = (SEC2NSEC + (I2C_Charac[I2C_speed].freq / 2U)) / I2C_Charac[I2C_speed].freq;
@@ -744,31 +755,78 @@ static uint32_t I2C_Compute_SCLL_SCLH(uint32_t clock_src_freq, uint32_t I2C_spee
       tI2CCLK < (tLOW - tfilters) / 4 and tI2CCLK < tHIGH */
       if ((tscl_l > I2C_Charac[I2C_speed].lscl_min) && (ti2cclk < ((tscl_l - tafdel_min - dnf_delay) / 4U)))
       {
-        for (sclh = 0; sclh < I2C_SCLH_MAX; sclh++)
+        base_tscl_h = tafdel_min + dnf_delay + (2U * ti2cclk);
+        min_tscl_h = I2C_Charac[I2C_speed].hscl_min;
+        if (min_tscl_h <= ti2cclk)
         {
-          /* tHIGH(min) <= tAF(min) + tDNF + 2 x tI2CCLK + [(SCLH+1) x tPRESC] */
-          uint32_t tscl_h = tafdel_min + dnf_delay + (2U * ti2cclk) + ((sclh + 1U) * tpresc);
+          min_tscl_h = ti2cclk + 1U;
+        }
 
-          /* tSCL = tf + tLOW + tr + tHIGH */
-          uint32_t tscl = tscl_l + tscl_h + I2C_Charac[I2C_speed].trise + I2C_Charac[I2C_speed].tfall;
-
-          if ((tscl >= clk_min) && (tscl <= clk_max) && (tscl_h >= I2C_Charac[I2C_speed].hscl_min) && (ti2cclk < tscl_h))
+        if (clk_min > (tscl_l + I2C_Charac[I2C_speed].trise + I2C_Charac[I2C_speed].tfall))
+        {
+          uint32_t min_from_period = clk_min - tscl_l - I2C_Charac[I2C_speed].trise - I2C_Charac[I2C_speed].tfall;
+          if (min_tscl_h < min_from_period)
           {
-            int32_t error = (int32_t)tscl - (int32_t)ti2cspeed;
+            min_tscl_h = min_from_period;
+          }
+        }
 
-            if (error < 0)
-            {
-              error = -error;
-            }
+        if (clk_max < (tscl_l + I2C_Charac[I2C_speed].trise + I2C_Charac[I2C_speed].tfall))
+        {
+          continue;
+        }
+        max_tscl_h = clk_max - tscl_l - I2C_Charac[I2C_speed].trise - I2C_Charac[I2C_speed].tfall;
+        if (max_tscl_h < (base_tscl_h + tpresc))
+        {
+          continue;
+        }
 
-            /* look for the timings with the lowest clock error */
-            if ((uint32_t)error < prev_error)
-            {
-              prev_error = (uint32_t)error;
-              I2c_valid_timing[count].scll = scll;
-              I2c_valid_timing[count].sclh = sclh;
-              ret = count;
-            }
+        min_q = (min_tscl_h > base_tscl_h) ? ((min_tscl_h - base_tscl_h + tpresc - 1U) / tpresc) : 1U;
+        max_q = (max_tscl_h - base_tscl_h) / tpresc;
+        if ((min_q > max_q) || (min_q > I2C_SCLH_MAX) || (max_q == 0U))
+        {
+          continue;
+        }
+        if (max_q > I2C_SCLH_MAX)
+        {
+          max_q = I2C_SCLH_MAX;
+        }
+
+        fixed_tscl = tscl_l + base_tscl_h + I2C_Charac[I2C_speed].trise + I2C_Charac[I2C_speed].tfall;
+        target_delta = (ti2cspeed > fixed_tscl) ? (ti2cspeed - fixed_tscl) : 0U;
+        q_floor = target_delta / tpresc;
+        q_ceil = (target_delta + tpresc - 1U) / tpresc;
+        if (q_floor < min_q)
+        {
+          q_floor = min_q;
+        }
+        else if (q_floor > max_q)
+        {
+          q_floor = max_q;
+        }
+        if (q_ceil < min_q)
+        {
+          q_ceil = min_q;
+        }
+        else if (q_ceil > max_q)
+        {
+          q_ceil = max_q;
+        }
+
+        for (uint32_t candidate = 0U; candidate < 2U; candidate++)
+        {
+          q = (candidate == 0U) ? q_floor : q_ceil;
+          sclh = q - 1U;
+          uint32_t tscl_h = base_tscl_h + (q * tpresc);
+          uint32_t tscl = tscl_l + tscl_h + I2C_Charac[I2C_speed].trise + I2C_Charac[I2C_speed].tfall;
+          uint32_t error = (tscl >= ti2cspeed) ? (tscl - ti2cspeed) : (ti2cspeed - tscl);
+
+          if (error < prev_error)
+          {
+            prev_error = error;
+            I2c_valid_timing[count].scll = scll;
+            I2c_valid_timing[count].sclh = sclh;
+            ret = count;
           }
         }
       }
@@ -922,7 +980,8 @@ int32_t BSP_I2C1_Init(void)
       if (ret == BSP_ERROR_NONE)
       {
 #endif /* (USE_HAL_I2C_REGISTER_CALLBACKS == 0) */
-      if (MX_I2C1_Init(&hbus_i2c1, I2C_GetTiming(HAL_RCC_GetPCLK1Freq(), BUS_I2C1_FREQUENCY)) != HAL_OK)
+      if (MX_I2C1_Init(&hbus_i2c1, I2C_GetTiming(HAL_RCCEx_GetPeriphCLKFreq(RCC_PERIPHCLK_I2C1), BUS_I2C1_FREQUENCY))
+          != HAL_OK)
       {
         ret = BSP_ERROR_BUS_FAILURE;
       }

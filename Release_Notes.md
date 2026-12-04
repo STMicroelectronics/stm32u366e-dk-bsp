@@ -15,6 +15,36 @@ From project settings points of view, user has only to add the necessary driverâ
 
 # Update History
 
+
+<label for="collapse-section2" aria-hidden="true">__V1.1.0 / 28-October-2026__</label>
+<div>
+## Official Release
+
+- Second Release V1.1.0 of STM32CubeU3 Discovery BSP Drivers supporting STM32U356xx/STM32U366xx devices  
+
+## Contents
+
+- Release V1.0.0
+- Remove sht40 from BSP folder as it is now a part of BSP components
+- Optimise I2C_GetTiming performance
+- MCUAstyle fixes
+- Add document STM32U366E-DK_BSP_User_Manual.chm 
+
+## Known Limitations
+
+- None
+
+## Dependencies
+
+- None
+
+## Notes
+
+- None
+</div>
+
+
+
 <label for="collapse-section1" aria-hidden="true">__V1.0.0 / 03-June-2026__</label>
 <div>
 ## Official Release

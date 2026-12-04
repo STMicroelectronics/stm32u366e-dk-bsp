@@ -191,7 +191,7 @@ typedef struct
   * @brief STM32U366E Discovery BSP Driver version number
   */
 #define STM32U366E_DK_BSP_VERSION_MAIN   (0x01U) /*!< [31:24] main version */
-#define STM32U366E_DK_BSP_VERSION_SUB1   (0x00U) /*!< [23:16] sub1 version */
+#define STM32U366E_DK_BSP_VERSION_SUB1   (0x01U) /*!< [23:16] sub1 version */
 #define STM32U366E_DK_BSP_VERSION_SUB2   (0x00U) /*!< [15:8]  sub2 version */
 #define STM32U366E_DK_BSP_VERSION_RC     (0x00U) /*!< [7:0]  release candidate */
 #define STM32U366E_DK_BSP_VERSION        ((STM32U366E_DK_BSP_VERSION_MAIN << 24)\
@@ -259,9 +259,6 @@ typedef struct
 #define BUTTON_USER1_GPIO_CLK_DISABLE()    __HAL_RCC_GPIOC_CLK_DISABLE()
 #define BUTTON_USER1_EXTI_IRQn             EXTI13_IRQn
 #define BUTTON_USER1_EXTI_LINE             EXTI_LINE_13
-/**
-  * @}
-  */
 
 /**
   * @brief USER 2 push-button (B3)
@@ -272,9 +269,6 @@ typedef struct
 #define BUTTON_USER2_GPIO_CLK_DISABLE()    __HAL_RCC_GPIOD_CLK_DISABLE()
 #define BUTTON_USER2_EXTI_IRQn             EXTI4_IRQn
 #define BUTTON_USER2_EXTI_LINE             EXTI_LINE_4
-/**
-  * @}
-  */
 
 /**
   * @brief TAMP push-button (B4)
@@ -285,6 +279,9 @@ typedef struct
 #define BUTTON_TAMP_GPIO_CLK_DISABLE()    __HAL_RCC_GPIOE_CLK_DISABLE()
 #define BUTTON_TAMP_EXTI_IRQn             EXTI0_IRQn
 #define BUTTON_TAMP_EXTI_LINE             EXTI_LINE_0
+/**
+  * @}
+  */
 
 /** @defgroup STM32U366E_DK_LOW_LEVEL_JOYSTICK LOW LEVEL JOYSTICK
   * @{
@@ -360,10 +357,6 @@ typedef struct
   * @}
   */
 
-/**
-  * @}
-  */
-
 /** @defgroup STM32U366E_DK_LOW_LEVEL_COM LOW LEVEL COM
   * @{
   */
@@ -433,7 +426,7 @@ extern USART_TypeDef *COM_USART[];
   * @}
   */
 
-/** @defgroup STM32U366E_DK_LOW_LEVEL_Exported_FunctionsPrototypes Exported Functions Prototypes
+/** @addtogroup STM32U366E_DK_LOW_LEVEL_Exported_Functions
   * @{
   */
 uint32_t       BSP_GetVersion(void);

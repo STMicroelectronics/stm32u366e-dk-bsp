@@ -132,7 +132,7 @@ uint8_t LCDBar = BATTERYLEVEL_FULL;
   * @}
   */
 
-/** @defgroup STM32U366E_DK_LCD_Private_Functions Private Functions
+/** @defgroup STM32U366E_DK_GLASS_LCD_Private_Functions Private Functions
   * @{
   */
 static void Convert(uint8_t *Char, Point_Typedef Point, DoublePoint_Typedef Colon);
@@ -144,7 +144,7 @@ static void LCD_MspDeInit(LCD_HandleTypeDef *hlcd);
   * @}
   */
 
-/** @addtogroup STM32U366E_DK_LCD_Exported_Functions LCD Exported Functions
+/** @addtogroup STM32U366E_DK_GLASS_LCD_Exported_Functions LCD Exported Functions
   * @{
   */
 
@@ -592,7 +592,7 @@ void BSP_LCD_GLASS_ScrollSentence(uint8_t *ptr, uint16_t nScroll, uint16_t Scrol
   * @}
   */
 
-/** @addtogroup STM32U366E_DK_LCD_Private_Functions LCD Private Functions
+/** @addtogroup STM32U366E_DK_GLASS_LCD_Private_Functions LCD Private Functions
   * @{
   */
 

@@ -29,11 +29,11 @@
   * @{
   */
 
-/** @defgroup STM32U366E_DK_COMBO_SENSOR STM32U366E-DK COMBO_SENSOR
+/** @defgroup STM32U366E_DK_COMBO_SENSOR STM32U366E-DK COMBO SENSOR
   * @{
   */
 
-/** @defgroup STM32U366E_DK_COMBO_SENSOR_Exported_Variables STM32U366E-DK COMBO_SENSOR Exported Variables
+/** @defgroup STM32U366E_DK_COMBO_SENSOR_Exported_Variables STM32U366E-DK COMBO SENSOR Exported Variables
   * @{
   */
 
@@ -45,7 +45,7 @@ void *ComboCompObj[COMBO_SENSOR_INSTANCES_NBR];
   * @}
   */
 
-/** @defgroup STM32U366E_DK_COMBO_SENSOR_Private_Variables STM32U366E-DK COMBO_SENSOR Private Variables
+/** @defgroup STM32U366E_DK_COMBO_SENSOR_Private_Variables STM32U366E-DK COMBO SENSOR Private Variables
   * @{
   */
 
@@ -57,7 +57,7 @@ static COMBO_SENSOR_CommonDrv_t *ComboDrv[COMBO_SENSOR_INSTANCES_NBR];
   * @}
   */
 
-/** @defgroup STM32U366E_DK_COMBO_SENSOR_Private_Function_Prototypes STM32U366E-DK COMBO_SENSOR Private Function
+/** @defgroup STM32U366E_DK_COMBO_SENSOR_Private_Function_Prototypes STM32U366E-DK COMBO SENSOR Private Function
               Prototypes
   * @{
   */
@@ -70,7 +70,7 @@ static int32_t SHT40_0_Probe(void);
   * @}
   */
 
-/** @defgroup STM32U366E_DK_COMBO_SENSOR_Exported_Functions STM32U366E-DK COMBO_SENSOR Exported Functions
+/** @defgroup STM32U366E_DK_COMBO_SENSOR_Exported_Functions STM32U366E-DK COMBO SENSOR Exported Functions
   * @{
   */
 
@@ -339,7 +339,7 @@ int32_t BSP_COMBO_SENSOR_HeaterHPM(uint32_t Instance, int32_t *Temperature, int3
   * @}
   */
 
-/** @defgroup STM32U366E_DK_COMBO_SENSOR_Private_Functions STM32U366E-DK COMBO_SENSOR Private Functions
+/** @defgroup STM32U366E_DK_COMBO_SENSOR_Private_Functions STM32U366E-DK COMBO SENSOR Private Functions
   * @{
   */
 

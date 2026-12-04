@@ -942,7 +942,7 @@ PUTCHAR_PROTOTYPE
   * @}
   */
 
-/** @defgroup STM32U366E_DISCO_LOW_LEVEL_Private_Functions Private Functions
+/** @defgroup STM32U366E_DK_LOW_LEVEL_Private_Functions Private Functions
   * @{
   */
 #if (USE_BSP_COM_FEATURE > 0)
